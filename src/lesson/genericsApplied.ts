@@ -16,6 +16,12 @@ type Product = {
   price: number;
 };
 
+type Paginated<T> = {
+  items: [T, ...T[]];
+  total: number;
+  page: number;
+}
+
 const productList: Paginated<Product> = {
   items: [
     { id: 1, name: 'TypeScript入門', price: 2800 },
@@ -33,6 +39,18 @@ type User = {
   id: number;
   name: string;
 };
+
+type SuccessResponse<T> = {
+  status: 'success';
+  data: T;
+}
+
+type ErrorResponse = {
+  status: 'error';
+  message: string;
+}
+
+type ApiResponse<T> = SuccessResponse<T> | ErrorResponse;
 
 function handleUserResponse(response: ApiResponse<User>) {
   if (response.status === 'success') {
