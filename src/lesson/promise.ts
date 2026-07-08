@@ -1,6 +1,15 @@
 // ここにコードを書きながら確認しましょう！
 
+function fetchMessage(): Promise<string> {
+  return new Promise((resolve) => {
+    resolve('非同期処理は正常に完了しました。');
+  });
+}
 
+// .then()のコールバック引数valueはstring型として推論される
+fetchMessage().then((value) => {
+  console.log(value.toUpperCase()); // string型固有のメソッドを安全に実行可能
+});
 
 
 
@@ -10,7 +19,15 @@
 
 // 練習問題
 // 問題 1
-function fetchUserProfile() {
+// fetchUserProfile関数とclearCache関数に型注釈をつけ、型エラーが発生しないようにしてください。
+type UserProfile = {
+  id: number;
+  name: string;
+  birthday: string;
+  address: string;
+}
+
+function fetchUserProfile(): Promise<UserProfile> {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       const randInt: number = Math.round(Math.random());
@@ -31,7 +48,7 @@ fetchUserProfile()
     console.log('ユーザープロフィール:', val.name);
   });
 
-function clearCache() {
+function clearCache(): Promise<void> {
   return new Promise((resolve) => {
     setTimeout(() => resolve(), 500);
   });

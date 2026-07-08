@@ -16,6 +16,8 @@ const STATUS = {
   pending: '保留中',
 };
 
+type StatusKey = keyof typeof STATUS;
+
 function getStatusLabel(key: StatusKey): string {
   return STATUS[key];
 }
@@ -24,11 +26,18 @@ console.log(getStatusLabel('active'));
 console.log(getStatusLabel('pending'));
 
 // 問題 2
+// Mapped Typesを使って、すべてのプロパティをreadonlyにするFreeze<T>型を定義してください。
+// 条件は以下の通りです。
+
+// Mapped Typesを使用すること
+// frozenUserのプロパティに値を代入しようとするとコンパイルエラーになること
 type User = {
   id: number;
   name: string;
   email: string;
 };
+
+type Freeze<T> = {readonly[K in keyof T]: T[K]}
 
 const frozenUser: Freeze<User> = {
   id: 1,

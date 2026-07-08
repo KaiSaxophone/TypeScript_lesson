@@ -1,8 +1,27 @@
 // ここにコードを書きながら確認しましょう！
 
+type Name = {
+  firstName: string;
+  lastName: string;
+};
 
+type Age = {
+  age: number;
+};
 
+type Person = Name & Age;
 
+const person: Person = {
+  firstName: '太郎',
+  lastName: '山田',
+  age: 25,
+}; // OK
+
+const person2: Person = {
+  firstName: '花子',
+  lastName: '佐藤',
+  // ageが抜けているのでコンパイルエラー
+};
 
 
 
@@ -10,6 +29,10 @@
 
 // 練習問題
 // 問題 1
+type BasicInfo = {name: string, age: number}
+type ContactInfo = {email: string, phone: string}
+type Profile = BasicInfo & ContactInfo
+
 const profile: Profile = {
   name: '山田太郎',
   age: 30,
@@ -21,6 +44,10 @@ console.log(profile.name);
 console.log(profile.email);
 
 // 問題 2
+type Product = {id: number, name: string, price: number}
+type StockInfo = {stock: number, inStock: boolean}
+type ProductWithStock = Product & StockInfo
+
 function showProduct(product: ProductWithStock) {
   const stockStatus = product.inStock ? '在庫あり' : '在庫なし';
   console.log(`${product.name}: ${product.price}円 (${stockStatus})`);
